@@ -1,0 +1,230 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #000;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: #000;
+    color: #fff;
+}
+
+.emblem {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 27px;
+    letter-spacing: 3px;
+}
+
+header p {
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.line {
+    width: 100px;
+    height: 2px;
+    background: white;
+    margin: 25px auto;
+}
+
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+section {
+    margin-bottom: 45px;
+}
+
+h2 {
+    border-bottom: 2px solid black;
+    padding-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 19px;
+}
+
+form {
+    max-width: 500px;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px;
+    border: 1px solid #000;
+    background: white;
+    font-size: 15px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.agreement {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 10px 0 25px;
+}
+
+.agreement input {
+    margin-top: 3px;
+}
+
+.agreement label {
+    line-height: 1.5;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: black;
+    color: white;
+    border: 1px solid black;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #000;
+    padding: 12px;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: black;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #eee;
+}
+
+.constitution {
+    border: 1px solid black;
+    padding: 20px;
+}
+
+.constitution h3 {
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.constitution p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.note {
+    border-left: 3px solid black;
+    padding-left: 12px;
+}
+
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+    letter-spacing: 2px;
+}
+
+/* Телефонная версия */
+@media screen and (max-width: 600px) {
+
+    header {
+        padding: 25px 10px;
+    }
+
+    .emblem {
+        font-size: 45px;
+    }
+
+    h1 {
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+
+    header p {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    header h3 {
+        font-size: 14px;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+
+    input[type="text"], select {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    /* Таблица с горизонтальной прокруткой */
+    section:nth-child(2) {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    th, td {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .constitution {
+        padding: 14px;
+    }
+
+    .constitution p {
+        font-size: 13px;
+    }
+
+    footer {
+        padding: 20px 10px;
+        font-size: 12px;
+    }
+}

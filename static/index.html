@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РКН МРДЛ4</title>
+    <link rel="stylesheet" href="../../../Downloads/rkn_melluzhi/styles.css">
+</head>
+<body>
+
+<header>
+    <div class="emblem">☭</div>
+    <h1>МЕЛКОМНАДЗОР МРДЛ4</h1>
+    <p>МЕЛЛУЖСКАЯ РЕСПУБЛИКА</p>
+    <div class="line"></div>
+    <h3>Государственная Система Надзора</h3>
+    <h5>Учет <i>социальных сетей</i> является необходимой мерой пресечения нарушений против государтсва</h5>
+</header>
+
+<main>
+
+    <section>
+        <h2>Регистрация социального профиля</h2>
+
+        <form id="userForm">
+
+            <label>ФИО гражданина</label>
+            <input type="text" id="name" required>
+
+            <label>Персональный код</label>
+            <input type="text" id="code" required>
+
+            <label>Название профиля</label>
+            <input type="text" id="profile" required>
+
+            <label>Социальная платформа</label>
+            <select id="social">
+                <option>Instagram</option>
+                <option>TikTok</option>
+                <option>Telegram</option>
+                <option>Whatsapp</option>
+                <option>YouTube</option>
+            </select>
+
+            <div class="agreement">
+                <input type="checkbox" id="agree" required>
+                <label for="agree">
+                    Обязуюсь не пропагандировать или дискредитировать
+                    власть Меллужской Республики.
+                </label>
+            </div>
+
+            <button type="submit">ЗАРЕГИСТРИРОВАТЬ</button>
+
+        </form>
+    </section>
+
+    <section>
+        <h2>Реестр зарегистрированных профилей</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>№ регистрации</th>
+                    <th>Гражданин</th>
+                    <th>Персональный код</th>
+                    <th>Профиль</th>
+                    <th>Платформа</th>
+                </tr>
+            </thead>
+            <tbody id="userTable"></tbody>
+        </table>
+    </section>
+
+    <section class="constitution">
+        <h2>Конституционные положения</h2>
+
+        <h3>Государственный порядок</h3>
+        <p>
+            Конституция Меллужской Республики является основой
+            государственного устройства и правового порядка.
+        </p>
+
+        <h3>Информационная безопасность</h3>
+        <p>
+            Государственные органы осуществляют разъяснение
+            законодательства, проверку распространяемой информации
+            и противодействие заведомо ложным сведениям.
+        </p>
+
+        <h3>Общественная ответственность</h3>
+        <p>
+            Гражданам рекомендуется соблюдать законодательство,
+            уважать государственные институты и не распространять
+            заведомо ложную информацию.
+        </p>
+
+        <p class="note">
+            Критика деятельности государственных органов сама по себе
+            не является распространением ложной информации.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    ☭ РОСКОМНАДЗОР МРДЛ4<br>
+    <small>МЕЛЛУЖСКАЯ РЕСПУБЛИКА · 2026</small>
+</footer>
+
+<script>
+    async function showUsers() {
+        const table = document.getElementById("userTable");
+        table.innerHTML = "";
+        try {
+            const res = await fetch("/api/users");
+            const users = await res.json();
+            users.forEach(user => {
+                const row = table.insertRow();
+                user.forEach(value => {
+                    row.insertCell().textContent = value;
+                });
+            });
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    document.getElementById("userForm").onsubmit = async function (event) {
+        event.preventDefault();
+        const form = this;
+        const btn = form.querySelector("button");
+        btn.disabled = true;
+
+        try {
+            const res = await fetch("/api/users", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: document.getElementById("name").value,
+                    code: document.getElementById("code").value,
+                    profile: document.getElementById("profile").value,
+                    social: document.getElementById("social").value
+                })
+            });
+            const data = await res.json();
+            alert("Регистрация успешно завершена: " + data.registration);
+            form.reset();
+            showUsers();
+        } catch (e) {
+            alert("Ошибка отправки, попробуйте ещё раз");
+        } finally {
+            btn.disabled = false;
+        }
+    };
+
+    showUsers();
+</script>
+
+</body>
+</html>
